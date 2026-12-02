@@ -17,7 +17,7 @@ function findItem(id) {
   return items.find((item) => item.id === id) || null;
 }
 
-
+//this is a test comment
 function removeItem(id) {
   const index = items.findIndex((item) => item.id === id);
   if (index === -1) {
