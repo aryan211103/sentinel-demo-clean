@@ -1,8 +1,5 @@
 import crypto from 'crypto';
 
-const apiKey = 'ABCDEFGHIJKLMNOP1234';
-const secretKey = '1234567890ABCDEFGHIJ';
-
 const transactions = [];
 
 function createTransaction(userId, amountCents, currency) {
@@ -23,11 +20,8 @@ function createTransaction(userId, amountCents, currency) {
   return transaction;
 }
 
-function signRequest(payload) {
-  return crypto
-    .createHash('md5')
-    .update(payload + secretKey)
-    .digest('hex');
+function signRequest(payload, secret) {
+  return crypto.createHmac('sha256', secret).update(payload).digest('hex');
 }
 
 function findTransaction(id) {
