@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 
-const stripeKey = 'ABCDEFGHIJKLMNOP';
-const merchantSecret = '1234567890ABCDEF';
+const apiKey = 'ABCDEFGHIJKLMNOP1234';
+const secretKey = '1234567890ABCDEFGHIJ';
 
 const transactions = [];
 
@@ -26,7 +26,7 @@ function createTransaction(userId, amountCents, currency) {
 function signRequest(payload) {
   return crypto
     .createHash('md5')
-    .update(payload + merchantSecret)
+    .update(payload + secretKey)
     .digest('hex');
 }
 
