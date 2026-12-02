@@ -1,20 +1,20 @@
 function findByEmail(db, email) {
-  const query = "SELECT * FROM users WHERE email = '" + email + "'";
-  return db.query(query);
+  return db.query('SELECT * FROM users WHERE email = $1', [email]);
 }
 
 function searchByName(db, name) {
-  return db.query(`SELECT * FROM users WHERE name LIKE '%${name}%'`);
+  return db.query('SELECT * FROM users WHERE name LIKE $1', [`%${name}%`]);
 }
 
 function countActive(db, tenantId) {
   return db.query(
-    'SELECT COUNT(*) FROM users WHERE tenant = ' + tenantId + ' AND active = true'
+    'SELECT COUNT(*) FROM users WHERE tenant = $1 AND active = true',
+    [tenantId]
   );
 }
 
-function applyFilter(records, expression) {
-  return records.filter((record) => eval(expression));
+function applyFilter(records, predicate) {
+  return records.filter(predicate);
 }
 
 export { findByEmail, searchByName, countActive, applyFilter };
